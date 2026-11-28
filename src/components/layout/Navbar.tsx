@@ -9,13 +9,27 @@ import { SectionDivider } from "@/components/layout/SectionDivider";
 import { Orangelogo } from "../../lib/image";
 import { cn } from "@/lib/utils";
 
+import { LuBuilding2, LuHeart, LuShare2, LuShoppingCart } from "react-icons/lu";
+import type { IconType } from "react-icons";
+
 import {
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import { pillarHref, type PillarId } from "@/app/platform/pillars";
+
+// Platform dropdown: one tile per pillar, opens that pillar on /platform (icons match /product)
+const platformItems: { id: PillarId; label: string; description: string; icon: IconType }[] = [
+  { id: "sell-direct", label: "Sell direct", description: "Win bookings on your own channels and keep the full rate.", icon: LuShoppingCart },
+  { id: "distribute", label: "Distribute", description: "Fill more rooms on every channel. Update just once.", icon: LuShare2 },
+  { id: "manage", label: "Manage", description: "Run your whole hotel on one system, from check-in to night audit.", icon: LuBuilding2 },
+  { id: "retain", label: "Retain", description: "Turn first stays into repeat stays, booked direct.", icon: LuHeart },
+];
 
 const navigationItems = [
   { label: "Products", href: "/product" },
@@ -50,6 +64,37 @@ export function Navbar() {
           {/* Navigation */}
           <NavigationMenu>
             <NavigationMenuList className="gap-1">
+              <NavigationMenuItem>
+                <NavigationMenuTrigger
+                  className={cn(navItemClass, "data-popup-open:bg-transparent data-open:bg-transparent", pathname === "/platform" && "text-primary")}
+                >
+                  Platform
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="p-2">
+                  <ul className="grid w-[min(36rem,calc(100vw-2rem))] grid-cols-1 gap-1 sm:grid-cols-2">
+                    {platformItems.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <li key={item.id}>
+                          <NavigationMenuLink
+                            render={({ className }) => (
+                              <Link href={pillarHref(item.id)} className={cn(className, "group items-start gap-3 rounded-xl p-3 hover:bg-[#FFF1E6] focus:bg-[#FFF1E6]")}>
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF1E6] text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                                  <Icon className="size-5" />
+                                </span>
+                                <span>
+                                  <span className="block text-sm font-semibold text-[#1E0D01]">{item.label}</span>
+                                  <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-[#1E0D01]/60">{item.description}</span>
+                                </span>
+                              </Link>
+                            )}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
               {navigationItems.map((item) => {
                 // Highlight the current section, including its nested routes
                 const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -74,13 +119,7 @@ export function Navbar() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          {/* CTAs */}
-          <Link
-            href="/#commission-calculator"
-            className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#1E0D01] transition-colors duration-300 hover:border-primary hover:text-primary"
-          >
-            Commission calculator
-          </Link>
+          {/* CTA */}
           <AnimatedButton
             text="Get Free Revenue Check"
             href="/contact"

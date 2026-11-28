@@ -27,7 +27,7 @@ export type BillingCycle = "monthly" | "yearly";
 
 export const BILLING_CYCLES: { id: BillingCycle; label: string; badge?: string }[] = [
   { id: "monthly", label: "Monthly" },
-  { id: "yearly", label: "Yearly", badge: "Save [XX]%" },
+  { id: "yearly", label: "Yearly", badge: "Save 24%" },
 ];
 
 export const DEFAULT_BILLING: BillingCycle = "yearly";
@@ -46,7 +46,7 @@ export type Plan = {
   eyebrow: string;
   name: string;
   tagline: string;
-  // Per property, per month. TODO: monthly prices are dummy until finance shares them
+  // Per property, per month (yearly = annual price ÷ 12)
   price: Record<BillingCycle, string>;
   pillars: Pillar[];
   featuresTitle: string;
@@ -61,7 +61,7 @@ export const PLANS: Plan[] = [
     eyebrow: "For independent hotels",
     name: "Essential",
     tagline: "Get found and booked direct.",
-    price: { monthly: "[Y,YYY]", yearly: "[X,XXX]" },
+    price: { monthly: "3,099", yearly: "2,333" },
     pillars: ["Sell direct", "Distribute"],
     featuresTitle: "Includes:",
     features: [
@@ -79,7 +79,7 @@ export const PLANS: Plan[] = [
     eyebrow: "For growing hotels",
     name: "Growth",
     tagline: "Grow direct bookings and margin.",
-    price: { monthly: "[Y,YYY]", yearly: "[X,XXX]" },
+    price: { monthly: "4,199", yearly: "3,167" },
     pillars: ["Sell direct", "Distribute", "Retain"],
     featuresTitle: "Everything in Essential, plus:",
     features: [
@@ -98,7 +98,7 @@ export const PLANS: Plan[] = [
     eyebrow: "For full-service hotels",
     name: "Complete",
     tagline: "Run your whole hotel on one platform.",
-    price: { monthly: "[Y,YYY]", yearly: "[X,XXX]" },
+    price: { monthly: "5,299", yearly: "4,000" },
     pillars: ["Sell direct", "Distribute", "Manage", "Retain"],
     featuresTitle: "Everything in Growth, plus:",
     features: [
@@ -133,7 +133,7 @@ export const ENTERPRISE_PLAN = {
 };
 
 export const PLANS_FOOTNOTE =
-  "Starting prices for a property with up to [XX] rooms. Your price depends on room count and products. All prices exclude GST.";
+  "Starting prices for a property with up to 20 rooms. Your price depends on room count and products. All prices exclude GST.";
 
 /* ------------------------- Included with every plan ------------------------ */
 
@@ -444,7 +444,7 @@ export const PRICING_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Can I change plans later?",
-    answer: "[Answer to be written]",
+    answer: "Yes. You can upgrade at any time, or add products one at a time as add-ons.",
   },
   {
     question: "Do you work with state tourism corporations?",
@@ -453,6 +453,6 @@ export const PRICING_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "How quickly can I go live?",
-    answer: "[Answer to be written]",
+    answer: "Our team sets up your rooms, rates and channels and trains your staff. Most hotels are live in [X days].",
   },
 ];

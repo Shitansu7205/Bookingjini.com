@@ -51,12 +51,11 @@ import {
 
 /* ---------------------------------- Hero ---------------------------------- */
 
-// TEMP: picsum placeholder (host allowed in next.config.ts) — swap for a static import of the real dashboard shot
-export const HERO_IMAGE = {
-  src: "https://picsum.photos/seed/bj-dashboard/1600/900",
-  alt: "The Bookingjini dashboard showing occupancy, ADR, a booking calendar and channel sync status",
-  width: 1600,
-  height: 900,
+// Dashboard walkthrough clip (1080p H.264, no audio) + still shown while it loads
+export const HERO_VIDEO = {
+  src: "/products/dashboard-motion.mp4",
+  poster: "/products/dashboard-poster.jpg",
+  label: "The Bookingjini dashboard showing occupancy, ADR, a booking calendar and channel sync status",
 };
 
 export const HERO_AVATARS = [12, 47, 59].map((id) => `https://i.pravatar.cc/80?img=${id}`);
@@ -125,7 +124,7 @@ export const PILLARS: Pillar[] = [
         ],
       },
     ],
-    href: "/product#sell-direct",
+    href: "/platform?pillar=sell-direct#pillars",
   },
   {
     id: "distribute",
@@ -158,7 +157,7 @@ export const PILLARS: Pillar[] = [
         ],
       },
     ],
-    href: "/product#distribute",
+    href: "/platform?pillar=distribute#pillars",
   },
   {
     id: "manage",
@@ -204,7 +203,7 @@ export const PILLARS: Pillar[] = [
         ],
       },
     ],
-    href: "/product#manage",
+    href: "/platform?pillar=manage#pillars",
   },
   {
     id: "retain",
@@ -237,7 +236,7 @@ export const PILLARS: Pillar[] = [
         ],
       },
     ],
-    href: "/product#retain",
+    href: "/platform?pillar=retain#pillars",
   },
 ];
 

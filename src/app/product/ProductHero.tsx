@@ -6,7 +6,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { FaRegSmile } from "react-icons/fa";
 import { LuArrowRight } from "react-icons/lu";
 
-import { HERO_AVATARS, HERO_IMAGE, HERO_STATS } from "./data";
+import { HERO_AVATARS, HERO_STATS, HERO_VIDEO } from "./data";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 
@@ -119,13 +119,16 @@ export function ProductHero() {
           transition={{ duration: 0.9, delay: CONTENT_DELAY + 0.35, ease: EASE }}
           className="mt-10 w-full max-w-5xl rounded-3xl border border-white bg-white/70 p-2 shadow-[0_30px_80px_rgba(30,13,1,0.12)] md:p-3"
         >
-          <Image
-            src={HERO_IMAGE.src}
-            alt={HERO_IMAGE.alt}
-            width={HERO_IMAGE.width}
-            height={HERO_IMAGE.height}
-            priority
-            sizes="(min-width: 1024px) 1000px, 100vw"
+          {/* muted + playsInline are required for autoplay on mobile browsers */}
+          <video
+            src={HERO_VIDEO.src}
+            poster={HERO_VIDEO.poster}
+            aria-label={HERO_VIDEO.label}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
             className="h-auto w-full rounded-2xl object-cover"
           />
         </motion.div>
