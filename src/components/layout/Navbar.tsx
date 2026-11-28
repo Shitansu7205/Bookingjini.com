@@ -119,7 +119,13 @@ export function Navbar() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          {/* CTA */}
+          {/* CTAs */}
+          <Link
+            href="/#commission-calculator"
+            className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#1E0D01] transition-colors duration-300 hover:border-primary hover:text-primary"
+          >
+            Commission calculator
+          </Link>
           <AnimatedButton
             text="Get Free Revenue Check"
             href="/contact"
