@@ -30,7 +30,17 @@ import {
   triton,
   urbanPark,
   w,
-  sjs
+  sjs,
+  andamanNicobar,
+  ttdc,
+  ktdc,
+  haryanaGov,
+  citco,
+  centaurHotels,
+  wbldc,
+  meghalayaTourism,
+  ymca,
+  hpecosoc,
 } from "@/lib/image";
 
 // All listings for the Customer case studies page live here, so content edits never touch the components.
@@ -88,14 +98,14 @@ export const HOTELS_FOOTNOTE =
 export type GovernmentPartner = { name: string; body?: string; logo?: Logo };
 
 export const GOVERNMENT_PARTNERS: GovernmentPartner[] = [
-  { name: "Andaman Tourism", body: "Andaman & Nicobar Islands" },
-  { name: "TTDC", body: "Tamil Nadu Tourism Development Corporation" },
-  { name: "KTDC", body: "Kerala Tourism Development Corporation" },
-  { name: "Haryana Tourism", body: "Government of Haryana" },
-  { name: "CITCO", body: "Chandigarh Industrial & Tourism Development Corporation" },
-  { name: "Centaur Hotels" },
-  { name: "WBLDC", body: "West Bengal Livestock Development Corporation" },
-  { name: "Meghalaya Tourism" },
-  { name: "New Delhi YMCA" },
-  { name: "HPECOSOC", body: "Himachal Pradesh Eco-Tourism Society" },
+  { name: "Andaman Tourism", body: "Andaman & Nicobar Islands", logo: andamanNicobar },
+  { name: "TTDC", body: "Tamil Nadu Tourism Development Corporation", logo: ttdc },
+  { name: "KTDC", body: "Kerala Tourism Development Corporation", logo: ktdc },
+  { name: "Haryana Tourism", body: "Government of Haryana", logo: haryanaGov },
+  { name: "CITCO", body: "Chandigarh Industrial & Tourism Development Corporation", logo: citco },
+  { name: "Centaur Hotels", logo: centaurHotels },
+  { name: "WBLDC", body: "West Bengal Livestock Development Corporation", logo: wbldc },
+  { name: "Meghalaya Tourism", logo: meghalayaTourism },
+  { name: "New Delhi YMCA", logo: ymca },
+  { name: "HPECOSOC", body: "Himachal Pradesh Eco-Tourism Society", logo: hpecosoc },
 ];

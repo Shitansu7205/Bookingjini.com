@@ -45,7 +45,7 @@ export function ProductHero() {
           custom={0}
           className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-2 text-sm font-medium text-[#1E0D01] backdrop-blur-sm"
         >
-          <FaRegSmile className="h-4 w-4 text-primary" />
+          {/* <FaRegSmile className="h-4 w-4 text-primary" /> */}
           The Bookingjini platform
         </motion.span>
 

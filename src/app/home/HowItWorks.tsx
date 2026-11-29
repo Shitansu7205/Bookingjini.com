@@ -1,11 +1,19 @@
+import Image, { type StaticImageData } from "next/image";
 import type { IconType } from "react-icons";
-import { FaBolt, FaBuilding, FaHouseUser, FaProjectDiagram } from "react-icons/fa";
+import { FaBolt, FaBuilding, FaHouseUser } from "react-icons/fa";
 
 import { Reveal } from "@/components/reusable/Reveal";
 import { SectionHeading } from "@/components/reusable/SectionHeading";
+import { groupIcon } from "@/lib/image";
+
+// Each step shows either a react-icon or a static image (for custom artwork)
+type Step = { title: string; description: string; bg: string } & (
+  | { icon: IconType; image?: never }
+  | { image: StaticImageData; icon?: never }
+);
 
 // Card tint fades from warm peach to near-neutral across the three steps
-const STEPS: { icon: IconType; title: string; description: string; bg: string }[] = [
+const STEPS: Step[] = [
   {
     icon: FaHouseUser,
     title: "Free revenue check",
@@ -21,7 +29,7 @@ const STEPS: { icon: IconType; title: string; description: string; bg: string }[
     bg: "bg-[#FFF0E5]",
   },
   {
-    icon: FaProjectDiagram,
+    image: groupIcon,
     title: "Watch direct bookings grow",
     description:
       "Track revenue and savings from one dashboard, every day.",
@@ -41,7 +49,7 @@ export function HowItWorks() {
         />
 
         <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {STEPS.map(({ icon: Icon, title, description, bg }, i) => (
+          {STEPS.map(({ icon: Icon, image, title, description, bg }, i) => (
             <Reveal
               as="li"
               key={title}
@@ -53,7 +61,11 @@ export function HowItWorks() {
               </span>
 
               <span className="mx-auto my-10 flex size-14 items-center justify-center rounded-xl bg-white shadow-[0_4px_16px_rgba(249,117,24,0.12)]">
-                <Icon className="h-20.75 w-7 text-primary" />
+                {image ? (
+                  <Image src={image} alt="" aria-hidden className="size-7 object-contain" />
+                ) : (
+                  Icon && <Icon className="h-20.75 w-7 text-primary" />
+                )}
               </span>
 
               <h3 className="mt-auto font-sans text-lg font-medium text-[#1E0D01]">

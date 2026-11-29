@@ -6,6 +6,19 @@ import bookingcom from "../../public/company-logo/bookingcom.png";
 import featureimage1 from "../../public/home/feature-image-1.png"
 import featureimage2 from "../../public/home/feature-image-2.png"
 import featureimage3 from "../../public/home/feature-image-3.png"
+import groupIcon from "../../public/home/group.png"
+
+// Customer case studies - government partner logos
+import andamanNicobar from "../../public/customer-case-studies/andaman-nicobar.png";
+import ttdc from "../../public/customer-case-studies/tamilnadu_tourism_development_corporation_ltd_logo.jpeg";
+import ktdc from "../../public/customer-case-studies/Kerala_Tourism_Development_Corporation_(logo).jpg";
+import haryanaGov from "../../public/customer-case-studies/government-of-haryana-logo.png";
+import citco from "../../public/customer-case-studies/citco-chandigarh.jpg";
+import centaurHotels from "../../public/customer-case-studies/cantaur hotels.webp";
+import wbldc from "../../public/customer-case-studies/WBLDC.webp";
+import meghalayaTourism from "../../public/customer-case-studies/images-2.jpeg";
+import ymca from "../../public/customer-case-studies/YMCA.webp";
+import hpecosoc from "../../public/customer-case-studies/HPECOSOC.webp";
 
 // Company marque
 import airbnb from "../../public/company-marque/airbnb.png";
@@ -86,6 +99,19 @@ export {
   featureimage1,
   featureimage2,
   featureimage3,
+  groupIcon,
+
+  // Customer case studies - government partner logos
+  andamanNicobar,
+  ttdc,
+  ktdc,
+  haryanaGov,
+  citco,
+  centaurHotels,
+  wbldc,
+  meghalayaTourism,
+  ymca,
+  hpecosoc,
 
   // Company marquee
   airbnb,
