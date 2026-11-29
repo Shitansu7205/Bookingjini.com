@@ -52,7 +52,7 @@ export function PricingHero() {
           Plans & pricing
         </motion.span>
 
-        <h1 className="mt-5 font-heading text-5xl leading-[1.05] font-semibold tracking-tight text-[#1E0D01] md:text-7xl">
+        <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium tracking-tight text-[#1E0D01] md:text-6xl">
           <motion.span variants={lineVariants} initial={initial} animate="visible" custom={0} className="block">
             Simple pricing
           </motion.span>

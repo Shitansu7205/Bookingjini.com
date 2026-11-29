@@ -122,7 +122,7 @@ export function Navbar() {
           {/* CTAs */}
           <Link
             href="/#commission-calculator"
-            className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#1E0D01] transition-colors duration-300 hover:border-primary hover:text-primary"
+            className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium whitespace-nowrap text-[#1E0D01] transition-colors duration-300 hover:border-primary hover:text-primary"
           >
             Commission calculator
           </Link>
@@ -130,7 +130,7 @@ export function Navbar() {
             text="Get Free Revenue Check"
             href="/contact"
             colorDirection="left"
-            className="font-semibold shadow-[0_10px_28px_rgba(249,115,22,0.3)]"
+            className="shadow-[0_10px_28px_rgba(249,115,22,0.3)]"
           />
         </div>
       </div>

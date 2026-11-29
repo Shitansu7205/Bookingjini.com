@@ -14,7 +14,7 @@ export function CaseStudiesHero() {
       <div className="container relative flex flex-col items-center px-6 pt-14 pb-16 text-center md:pt-20 md:pb-20">
         <Reveal>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/60 px-3 py-1 text-xs font-medium text-[#1E0D01]">
-            <FaStar className="h-3.5 w-3.5 text-primary" />
+            {/* <FaStar className="h-3.5 w-3.5 text-primary" /> */}
             Customer success
           </span>
         </Reveal>

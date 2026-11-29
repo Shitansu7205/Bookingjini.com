@@ -10,6 +10,7 @@ import { CheckDot, DashDot } from "./Marks";
 import {
   BILLING_CYCLES,
   BILLING_NOTE,
+  BILLING_PERIOD,
   DEFAULT_BILLING,
   ENTERPRISE_PLAN,
   PILLARS,
@@ -116,7 +117,7 @@ function PlanCard({ plan, cycle }: { plan: Plan; cycle: BillingCycle }) {
             <p className="mt-1 font-heading text-4xl font-semibold tracking-tight text-[#1E0D01]">
               ₹{plan.price[cycle]}
             </p>
-            <p className="mt-1 text-xs text-[#1E0D01]/60">/ property / month</p>
+            <p className="mt-1 text-xs text-[#1E0D01]/60">{BILLING_PERIOD[cycle]}</p>
             <p className="text-xs text-[#1E0D01]/50">{BILLING_NOTE[cycle]}</p>
           </motion.div>
         </AnimatePresence>

@@ -38,6 +38,12 @@ export const BILLING_NOTE: Record<BillingCycle, string> = {
   yearly: "Billed annually · excl. GST",
 };
 
+// Unit shown after the price; yearly prices in PLANS are full-year totals
+export const BILLING_PERIOD: Record<BillingCycle, string> = {
+  monthly: "/ property / month",
+  yearly: "/ property / year",
+};
+
 export const PILLARS = ["Sell direct", "Distribute", "Manage", "Retain"] as const;
 export type Pillar = (typeof PILLARS)[number];
 
@@ -61,7 +67,7 @@ export const PLANS: Plan[] = [
     eyebrow: "For independent hotels",
     name: "Essential",
     tagline: "Get found and booked direct.",
-    price: { monthly: "3,099", yearly: "2,333" },
+    price: { monthly: "3,099", yearly: "27,996" },
     pillars: ["Sell direct", "Distribute"],
     featuresTitle: "Includes:",
     features: [
@@ -79,7 +85,7 @@ export const PLANS: Plan[] = [
     eyebrow: "For growing hotels",
     name: "Growth",
     tagline: "Grow direct bookings and margin.",
-    price: { monthly: "4,199", yearly: "3,167" },
+    price: { monthly: "4,199", yearly: "38,004" },
     pillars: ["Sell direct", "Distribute", "Retain"],
     featuresTitle: "Everything in Essential, plus:",
     features: [
@@ -98,7 +104,7 @@ export const PLANS: Plan[] = [
     eyebrow: "For full-service hotels",
     name: "Complete",
     tagline: "Run your whole hotel on one platform.",
-    price: { monthly: "5,299", yearly: "4,000" },
+    price: { monthly: "5,299", yearly: "48,000" },
     pillars: ["Sell direct", "Distribute", "Manage", "Retain"],
     featuresTitle: "Everything in Growth, plus:",
     features: [
